@@ -1,0 +1,57 @@
+{
+  "name": "Book Inventory API",
+  "requests": [
+    {
+      "name": "Add Book",
+      "url": "http://localhost:5000/api/books",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": {
+          "title": "The Alchemist",
+          "author": "Paulo Coelho",
+          "genre": "Fiction",
+          "price": 15.99,
+          "stock": 10,
+          "publishedYear": 1988
+        }
+      }
+      ,
+  "tests": "// Thunder Client test script - extracts created book _id, logs it to the Tests console,\n// and attempts to store it into the environment using several common helper APIs (safe try/catch).\nconst resp = responseBody ? JSON.parse(responseBody) : null;\nif (resp && resp._id) {\n  // Print to the Tests/Console so you can see it immediately\n  console.log('BOOK_ID:', resp._id);\n  // Attempt to save using common Thunder Client helpers (some versions use different APIs)\n  try { if (typeof tc !== 'undefined' && typeof tc.setVar === 'function') tc.setVar('BOOK_ID', resp._id); } catch (e) { /* ignore */ }\n  try { if (typeof client !== 'undefined' && typeof client.setEnvironmentVariable === 'function') client.setEnvironmentVariable('BOOK_ID', resp._id); } catch (e) { /* ignore */ }\n  // Also try Postman-like API if present (harmless fallback)\n  try { if (typeof pm !== 'undefined' && pm.environment && typeof pm.environment.set === 'function') pm.environment.set('BOOK_ID', resp._id); } catch (e) { /* ignore */ }\n}\n"
+    },
+    {
+      "name": "Get All Books",
+      "url": "http://localhost:5000/api/books",
+      "method": "GET"
+    },
+    {
+      "name": "Update Book",
+      "url": "http://localhost:5000/api/books/{{BOOK_ID}}",
+      "method": "PUT",
+      "body": {
+        "type": "json",
+        "raw": {
+          "title": "The Alchemist - Updated",
+          "price": 18.5,
+          "stock": 12
+        }
+      }
+    },
+    {
+      "name": "Delete Book",
+      "url": "http://localhost:5000/api/books/{{BOOK_ID}}",
+      "method": "DELETE"
+    }
+  ],
+  "environments": [
+    {
+      "name": "Localhost",
+      "values": [
+        {
+          "key": "BOOK_ID",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}
